@@ -1,0 +1,51 @@
+{
+  "workspace": "NovaRetail Reference Monorepo",
+  "version": "1.0.0",
+  "roles": {
+    "architect-auditor": {
+      "description": "Read-only code audits, ADRs, and Work Order authoring.",
+      "owned_globs": [
+        "docs/**",
+        "templates/**",
+        "AGENTS.md"
+      ],
+      "can_edit_production_code": false
+    },
+    "platform-core": {
+      "description": "Core API, authentication, query routing, and container infrastructure.",
+      "owned_globs": [
+        "src/core/**",
+        "deploy/**",
+        "Dockerfile",
+        "docker-compose*.yml"
+      ],
+      "can_edit_production_code": true
+    },
+    "sql-dw-engine": {
+      "description": "ETL templates, Medallion SQL views, and SQL semantic catalogs.",
+      "owned_globs": [
+        "etl/**",
+        "sql/**",
+        "config/sql_*.json"
+      ],
+      "can_edit_production_code": true
+    },
+    "bi-semantic-layer": {
+      "description": "Power BI TMDL semantic models, DAX patterns, and Power Query M.",
+      "owned_globs": [
+        "model/**",
+        "dax-patterns/**",
+        "power-query/**"
+      ],
+      "can_edit_production_code": true
+    },
+    "frontend-ui": {
+      "description": "SPA pages, design tokens, and visual components.",
+      "owned_globs": [
+        "frontend/src/**",
+        "frontend/public/**"
+      ],
+      "can_edit_production_code": true
+    }
+  }
+}
